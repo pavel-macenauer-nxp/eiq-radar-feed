@@ -1,0 +1,15 @@
+{
+  "summary": "- **Example model** runs on a microcontroller.",
+  "generated": "2026-01-05T08:00:00Z",
+  "stories": [
+    {
+      "title": "Headline text",
+      "content": "Short summary",
+      "url": "https://example.com/article",
+      "category": "Edge AI & Embedded",
+      "relevance": "High",
+      "timestamp": "2026-01-02T00:00:00Z",
+      "tags": ["Tag", "Another tag", "One more tag"]
+    }
+  ]
+}
