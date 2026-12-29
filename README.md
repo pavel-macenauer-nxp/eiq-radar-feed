@@ -15,12 +15,12 @@ Applications can read the schema from this repository or by URL:
 
     https://raw.githubusercontent.com/pavel-macenauer-nxp/eiq-radar-feed/main/schema/v1/news-feed.schema.json
 
-To pin an exact version, replace `main` with a tag such as `schema-v1.0.0`.
+The `v1` path only receives compatible changes. To pin an exact version, replace `main` with a commit hash.
 
 ## Changing something
 
-- **Prompt:** edit it, raise `version` in its front matter, and tag the commit `prompt-vX.Y.Z`.
-- **Schema, compatible change** (such as a new optional field): edit `schema/v1`, raise the version in `$comment`, and tag `schema-v1.Y.Z`.
+- **Prompt:** edit it and raise `version` in its front matter.
+- **Schema, compatible change** (such as a new optional field): edit `schema/v1` and raise the version in `$comment`.
 - **Schema, breaking change** (a field removed, renamed or newly required): copy it to `schema/v2`, point the prompt there, and leave `v1` in place for applications that still use it.
 - **Categories and relevance levels** appear in both the prompt and the schema, so change them together.
 
