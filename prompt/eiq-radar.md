@@ -1,14 +1,16 @@
 ---
 name: eIQ Radar
-version: 1.0.0
+version: 1.1.0
 output_schema: ../schema/v1/news-feed.schema.json
 ---
 
 # AI Weekly News Prompt
 
 Settings:
-DATE FROM = 21 Dec, 2026
-DATE TO = 27 Dec, 2026
+DATE FROM = auto
+DATE TO = auto
+
+The news feed is weekly and covers Monday to Sunday. With `auto`, [DATE FROM] is the Monday and [DATE TO] the Sunday of the last full week before today, in Prague time (Europe/Prague). To cover another period, replace both values with dates, e.g. 21 Dec, 2026 and 27 Dec, 2026. Both dates are included.
 
 Compile a list of the most important news from selected sources published starting on [DATE FROM] and ending on [DATE TO]. Provide a .json file to be downloaded. The name of the file is "AI_News_[TIMESTAMP].json" where [TIMESTAMP] contains the current timestamp containing with seconds granularity.
 
@@ -37,7 +39,7 @@ Compile a list of the most important news from selected sources published starti
 	* Apple Machine Learning Research
 	* Apple AI & Machine Learning Developer
 - Go through different sources based on your choosing which are relevant with much less priority and only include them if the message was clearly missed.
-- Cover only items whose publication date can be verified as falling within the time period of [DATE FROM] to [DATE TO] days from today.
+- Cover only items whose publication date can be verified as falling within the time period of [DATE FROM] to [DATE TO].
 - Split the stories into 3 categories based on their relevance:
 	* High (3-5 stories) - Must know
 	* Medium (roughly 5 stories) - Worth exploring
