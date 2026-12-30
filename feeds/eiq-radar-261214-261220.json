@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0.0",
+  "prompt_version": "1.0.0",
+  "summary": "- **On-device runtimes:** Google LiteRT gained TensorRT RTX, Apple Core AI and OpenVINO backends, with Gemma 4 up to a reported 1.6x faster on desktop.\n- **Local models:** Meta released Muse Glimmer 1.5, a 30B multimodal model for a single consumer GPU, and Gradium opened text-to-speech models starting at a 12 MB download.\n- **Physical AI:** Arm and Anthropic extended the Model Hardware Standard to robots and industrial devices, and the Ash model controlled a robot arm from an 8 GB Jetson board.\n- **Open and hosted models:** Mistral previewed the open-weight Mistral 5 Nano and Flash, and Google released Gemini Helium.\n- **Developer tools:** PyTorch 2.16 added ahead-of-time compilation for serving, and Hugging Face released tokenizers 1.0 and a preview of Diffusers.js.\n- **Security:** Microsoft blocked four unauthorized ONNX Runtime nightly builds and advises replacing them with an official release.\n- **Accelerators:** OpenAI's models wrote a kernel for the Etched chip that reached a reported 97% of its theoretical limit in 28 hours.",
+  "generated": "2026-12-30T14:01:41Z",
+  "date_from": "2026-12-14",
+  "date_to": "2026-12-20",
+  "story_count": 23,
+  "stories": [
+    {
+      "id": "3a13c726594b",
+      "title": "Run Gemma 4 faster on desktop with Google's new LiteRT accelerators",
+      "content": "The on-device runtime gains three backends behind one API: TensorRT RTX for NVIDIA GPUs, Core AI for the Apple Neural Engine and OpenVINO for Intel NPUs. Google reports 1.6x faster Gemma 4 prompt processing than llama.cpp on an RTX 5080, and 13.2x less energy on the Neural Engine of an M4 Pro than on its GPU.",
+      "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+      "source": "Google Developers Blog",
+      "category": "edge-ai",
+      "relevance": "high",
+      "timestamp": "2026-12-17",
+      "tags": [
+        "On-Device AI",
+        "Runtimes",
+        "NPU",
+        "GPU",
+        "LLM"
+      ]
+    },
+    {
+      "id": "eb82e4058c09",
+      "title": "Muse Glimmer 1.5: Meta's 30B agentic model for local use",
+      "content": "The dense multimodal model is designed to run on a Mac or a PC with a single consumer GPU, and comes with two quantized variants and DFlash-2 drafters for faster decoding. It is supported in llama.cpp, ExecuTorch and vLLM, and the new open-source muse-inference package is optimized for running it locally.",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "source": "Meta AI Research Blog",
+      "category": "edge-ai",
+      "relevance": "high",
+      "timestamp": "2026-12-18",
+      "tags": [
+        "On-Device AI",
+        "Model Release",
+        "Quantization",
+        "Speculative Decoding",
+        "Multimodal"
+      ]
+    },
+    {
+      "id": "6162c70275a4",
+      "title": "Arm and Anthropic extend the Model Hardware Standard to robots and industrial devices",
+      "content": "The specification gives AI agents a common way to discover devices and request actions, while each device enforces its own safety limits. Arm contributed its Device Connect technology, chip, robot and cloud vendors are adding or exploring support, and the standard, now in research preview, is to be open sourced.",
+      "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard",
+      "source": "Arm Newsroom",
+      "category": "physical-ai",
+      "relevance": "high",
+      "timestamp": "2026-12-16T15:50:43Z",
+      "tags": [
+        "AI Agents",
+        "Robotics",
+        "Industrial AI"
+      ]
+    },
+    {
+      "id": "d2c5683a0005",
+      "title": "Mistral 5 Nano and Flash: Open-weight mixture-of-experts models in preview",
+      "content": "Nano has 95B parameters with 7B active and can run on a single NVIDIA Hopper GPU, while Flash has 422B with 24B active. Both were developed with NVIDIA, and their small active size keeps the compute per token low for models of this class.",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "source": "Mistral Blog",
+      "category": "models-platforms",
+      "relevance": "high",
+      "timestamp": "2026-12-17T12:00:06Z",
+      "tags": [
+        "Model Release",
+        "Open Models",
+        "Mixture of Experts",
+        "LLM"
+      ]
+    },
+    {
+      "id": "b8d15c129b89",
+      "title": "Phonon gets smaller: Three open text-to-speech models from 12 MB to 22 MB",
+      "content": "Gradium's English models have 4.5M, 6.8M and 13M parameters in the main network and target microcontrollers, wearables, toys, cars and browsers. In the company's own tests the 13M model makes fewer errors on hard sentences than the earlier 31M version.",
+      "url": "https://huggingface.co/blog/phonon-small",
+      "source": "Hugging Face Blog",
+      "category": "edge-ai",
+      "relevance": "medium",
+      "timestamp": "2026-12-15",
+      "tags": [
+        "Speech",
+        "On-Device AI",
+        "Open Models",
+        "Microcontrollers"
+      ]
+    },
+    {
+      "id": "b0322f4778df",
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "content": "Multiverse Computing's 1.51B-parameter model controls a low-cost SO-101 arm entirely on a Jetson Orin Nano Super, where the original 3.62B-parameter π0.5 does not fit in memory. The authors report 230 ms per decision at about 21 W for the whole board.",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "source": "Hugging Face Blog",
+      "category": "physical-ai",
+      "relevance": "medium",
+      "timestamp": "2026-12-15T15:47:52Z",
+      "tags": [
+        "Robotics",
+        "On-Device AI",
+        "Model Compression",
+        "Simulation"
+      ]
+    },
+    {
+      "id": "134e1f29ee60",
+      "title": "PyTorch 2.16 release",
+      "content": "The release adds ahead-of-time compilation for serving, so a model can ship with its compiled kernels. Attention, LSTM and FFT on Apple Silicon move to native Metal kernels, with attention about 2x faster than before according to the release notes, and support for AMD and Intel GPUs is extended.",
+      "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+      "source": "PyTorch Blog",
+      "category": "developer-tools",
+      "relevance": "medium",
+      "timestamp": "2026-12-17T17:45:48Z",
+      "tags": [
+        "Runtimes",
+        "Compilers",
+        "Kernels",
+        "GPU"
+      ]
+    },
+    {
+      "id": "d5f66f509930",
+      "title": "Google introduces Gemini Helium for high-volume workloads",
+      "content": "The model is built for coding, parallel subagents and everyday tasks, at $1.50 per million input tokens and $7.50 per million output tokens. By Google's own measurements it matches the top intelligence score of Gemini Hydrogen with over 40% fewer output tokens.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "Google AI Blog",
+      "category": "models-platforms",
+      "relevance": "medium",
+      "timestamp": "2026-12-18T16:00:00Z",
+      "tags": [
+        "Model Release",
+        "LLM",
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "61b5145347db",
+      "title": "Microsoft: Unauthorized ONNX Runtime nightly builds blocked, repositories public again",
+      "content": "Four nightly wheels numbered 1.33.0.dev20261116009, 1.33.0.dev20261116010, 1.33.0.dev20261117018 and 1.33.0.dev20261117024 were published without authorization, and anyone who installed one should replace it with the latest official release. The review found no malicious content in them and no unauthorized changes to main branches or official releases.",
+      "url": "https://devblogs.microsoft.com/foundry/foundry-local-repository-update/",
+      "source": "Microsoft Developer AI Blog",
+      "category": "developer-tools",
+      "relevance": "medium",
+      "timestamp": "2026-12-15T02:05:21Z",
+      "tags": [
+        "Cybersecurity",
+        "Runtimes",
+        "Open Source",
+        "Supply Chain"
+      ]
+    },
+    {
+      "id": "0afcac300512",
+      "title": "Build your next AI project using open models on NVIDIA Jetson",
+      "content": "Four example projects cover live camera captioning, simulated factory robots, a conversational Reachy Mini robot and traffic video analysis. Two of them run on a single 8 GB Orin Nano Super, which shows what fits on entry-level edge hardware.",
+      "url": "https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/",
+      "source": "NVIDIA Technical Blog",
+      "category": "edge-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-16T16:00:00Z",
+      "tags": [
+        "On-Device AI",
+        "Robotics",
+        "Multimodal",
+        "Open Models"
+      ]
+    },
+    {
+      "id": "5e92f771db2f",
+      "title": "Orange Pi 4 Pro SBC used as a ~5W network-connected AI accelerator",
+      "content": "A developer uses the 3 TOPS NPU of the Allwinner A733 to run YOLOv5s on four video streams sent over Ethernet. The board reached a reported 52 frames per second in total at about 4.85 W, with no inference on the workstation.",
+      "url": "https://www.cnx-software.com/2026/12/15/orange-pi-4-pro-sbc-used-as-a-5w-network-connected-ai-accelerator/",
+      "source": "CNX Software",
+      "category": "edge-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-15T03:04:56Z",
+      "tags": [
+        "NPU",
+        "Computer Vision",
+        "Embedded Linux",
+        "Energy Efficiency"
+      ]
+    },
+    {
+      "id": "cb20581f8fb6",
+      "title": "Apple: Efficient mixture-of-experts with speculative decoding via expert coactivation",
+      "content": "Checking more draft tokens at once pulls more experts from DRAM to the NPU, and this transfer is typically the bottleneck. Training the router so that the same experts are used together raised throughput by a reported 21% over baseline models at comparable accuracy.",
+      "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+      "source": "Apple Machine Learning Research",
+      "category": "research",
+      "relevance": "low",
+      "timestamp": "2026-12-17",
+      "tags": [
+        "Mixture of Experts",
+        "Speculative Decoding",
+        "NPU",
+        "Memory"
+      ]
+    },
+    {
+      "id": "512bb453a194",
+      "title": "openpilot 1.0: End-to-end driving with an on-device model",
+      "content": "The open-source driver assistance software from comma.ai now stops for red lights and slows for curves by default. Its driving models are trained with reinforcement learning in a learned simulator, and the smaller Scarab model is distilled from a larger one to run on the device.",
+      "url": "https://blog.comma.ai/1.0release/",
+      "source": "comma.ai blog",
+      "category": "physical-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-15T19:01:00Z",
+      "tags": [
+        "Automotive",
+        "On-Device AI",
+        "Reinforcement Learning",
+        "World Models"
+      ]
+    },
+    {
+      "id": "21f8014500f7",
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "content": "Hugging Face reports up to 50x faster tokenization than version 0.23, with the same token IDs in 99.99% of encodes. A smaller native library, lower memory use and WebAssembly bindings make it easier to use in browsers and on edge devices.",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "source": "Hugging Face Blog",
+      "category": "developer-tools",
+      "relevance": "low",
+      "timestamp": "2026-12-16",
+      "tags": [
+        "Developer Tools",
+        "LLM",
+        "Open Source"
+      ]
+    },
+    {
+      "id": "1e8315f87eba",
+      "title": "Introducing Diffusers.js: Local image, video and music generation in the browser",
+      "content": "The JavaScript library from Hugging Face, now in preview, runs eight families of diffusion models on the user's own GPU through WebGPU. Models load in their published formats without conversion, and prompts and results stay on the device.",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "source": "Hugging Face Blog",
+      "category": "developer-tools",
+      "relevance": "low",
+      "timestamp": "2026-12-15",
+      "tags": [
+        "Diffusion Models",
+        "On-Device AI",
+        "GPU",
+        "Open Source"
+      ]
+    },
+    {
+      "id": "029764d20ceb",
+      "title": "OpenAI: From better models to faster inference with Etched",
+      "content": "OpenAI's models wrote an attention kernel for the Etched accelerator, an architecture missing from their training data, using only its documentation. The kernel reached a reported 97% of the theoretical limit in 28 hours, which suggests a faster way to bring up software for new chips.",
+      "url": "https://openai.com/index/faster-inference-with-etched/",
+      "source": "OpenAI News",
+      "category": "ai-hardware",
+      "relevance": "low",
+      "timestamp": "2026-12-18",
+      "tags": [
+        "AI Accelerators",
+        "Kernels",
+        "Coding Agents",
+        "Inference Serving"
+      ]
+    },
+    {
+      "id": "352ed589f222",
+      "title": "NVIDIA Nemotron 3.5 Decision brings fast, accurate decisions to AI agents",
+      "content": "The open 8B model returns a probability for each given option instead of generating text, for tasks such as routing or checking an agent's action. It has a reported median latency of about 18 ms on one RTX PRO 6000.",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "source": "NVIDIA Technical Blog",
+      "category": "agentic-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-15T16:00:00Z",
+      "tags": [
+        "Model Release",
+        "Open Models",
+        "AI Agents"
+      ]
+    },
+    {
+      "id": "54074e258ff9",
+      "title": "OpenAI introduces GPT-Live-1.2 with full-duplex video",
+      "content": "The voice model can listen, speak and see at the same time, and hands complex reasoning to larger models. It is available in ChatGPT and, with video, to developers in the API.",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "source": "OpenAI News",
+      "category": "models-platforms",
+      "relevance": "low",
+      "timestamp": "2026-12-18",
+      "tags": [
+        "Model Release",
+        "Speech",
+        "Multimodal",
+        "Real-Time"
+      ]
+    },
+    {
+      "id": "579698fcad8f",
+      "title": "Micron says memory prices will keep rising and DRAM supply will get worse",
+      "content": "The company expects DRAM supply to be even tighter in 2027 than in 2026 and has already sold next year's high-bandwidth memory. New clean rooms take several quarters to reach full output, so buyers of memory for other devices should not expect quick relief.",
+      "url": "https://www.theregister.com/systems/2026/12/18/micron-says-memory-prices-will-keep-rising-dram-supply-will-get-worse-and-its-sold-next-years-hbm-already/5317583",
+      "source": "The Register",
+      "category": "industry",
+      "relevance": "other",
+      "timestamp": "2026-12-18T05:24:13Z",
+      "tags": [
+        "Memory",
+        "Semiconductors",
+        "Supply Chain"
+      ]
+    },
+    {
+      "id": "d44985565ff7",
+      "title": "DeepSeek V4.1-Flash was trained on both Nvidia GPUs and Huawei NPUs",
+      "content": "The release notes name the Ascend 950DT as one of the chips used for the latest version of the model. How much of the training ran on Huawei hardware is not known.",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/14/deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the-wealth-to-huawei-npus/5316510",
+      "source": "The Register",
+      "category": "ai-hardware",
+      "relevance": "other",
+      "timestamp": "2026-12-14T19:15:00Z",
+      "tags": [
+        "Training",
+        "AI Accelerators",
+        "LLM"
+      ]
+    },
+    {
+      "id": "32534dffa407",
+      "title": "Rare earth metals: China's export controls tighten supply for chips and motors",
+      "content": "China has slowed exports of rare earths, and new restrictions are due in January. It controls 98% of the refining of dysprosium, which is used in motor magnets and in capacitors for advanced AI chips, and there are few alternatives.",
+      "url": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
+      "source": "MIT Technology Review",
+      "category": "industry",
+      "relevance": "other",
+      "timestamp": "2026-12-17T11:00:00Z",
+      "tags": [
+        "Supply Chain",
+        "Policy & Regulation",
+        "Semiconductors"
+      ]
+    },
+    {
+      "id": "ae97619c6bf3",
+      "title": "TSMC, Samsung and Micron announce large investments in US chip production",
+      "content": "TSMC will build a new site in Texas at an expected cost of about $22.6 billion, and Samsung raised its planned US investment to up to $133 billion. Micron will make memory for Apple's modems in the US under an expanded deal.",
+      "url": "https://www.theregister.com/public-sector/2026/12/16/merry-chipmas-tsmc-samsung-micron-cap-off-banner-year-with-massive-us-investments/5317155",
+      "source": "The Register",
+      "category": "industry",
+      "relevance": "other",
+      "timestamp": "2026-12-16T21:21:28Z",
+      "tags": [
+        "Semiconductors",
+        "Supply Chain"
+      ]
+    },
+    {
+      "id": "da54c68ceb57",
+      "title": "Open-weight models as good as frontier LLMs for diagnosing outages",
+      "content": "Netdata reports that small open-weight models such as GLM-5.3-Flash, running on two workstation GPUs, found the root cause of outages in all of its tests. The key was to put the relevant context into the prompt from the start.",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820",
+      "source": "The Register",
+      "category": "industry",
+      "relevance": "other",
+      "timestamp": "2026-12-18T20:47:01Z",
+      "tags": [
+        "Open Models",
+        "LLM",
+        "Evaluation"
+      ]
+    }
+  ]
+}
