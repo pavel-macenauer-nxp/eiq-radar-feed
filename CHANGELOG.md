@@ -4,6 +4,11 @@ The prompt and the schema are versioned separately, both with [semantic versioni
 
 ## Prompt
 
+### 1.1.0 (2026-12-30)
+
+- When dates disagree, the date on the article's own page counts. For a reprint, the date of the original counts.
+- `source` of a site that is not listed in the prompt is spelled as in earlier issues in `feeds/`. New names are noted in the log.
+
 ### 1.0.0 (2026-12-30)
 
 Initial release.
