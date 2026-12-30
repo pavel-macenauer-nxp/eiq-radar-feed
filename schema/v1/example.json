@@ -1,15 +1,22 @@
 {
+  "schema_version": "1.0.0",
+  "prompt_version": "1.0.0",
   "summary": "- **Example model** runs on a microcontroller.",
   "generated": "2026-01-05T08:00:00Z",
+  "date_from": "2025-12-29",
+  "date_to": "2026-01-04",
+  "story_count": 1,
   "stories": [
     {
+      "id": "632538290468",
       "title": "Headline text",
       "content": "Short summary",
       "url": "https://example.com/article",
-      "category": "Edge AI & Embedded",
-      "relevance": "High",
-      "timestamp": "2026-01-02T00:00:00Z",
-      "tags": ["Tag", "Another tag", "One more tag"]
+      "source": "Example Blog",
+      "category": "edge-ai",
+      "relevance": "high",
+      "timestamp": "2026-01-02",
+      "tags": ["LLM", "Microcontrollers", "On-Device AI"]
     }
   ]
 }

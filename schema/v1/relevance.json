@@ -1,0 +1,6 @@
+[
+  { "key": "high", "name": "High" },
+  { "key": "medium", "name": "Medium" },
+  { "key": "low", "name": "Low" },
+  { "key": "other", "name": "Other" }
+]
