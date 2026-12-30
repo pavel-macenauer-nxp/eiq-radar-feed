@@ -1,50 +1,49 @@
 {
   "schema_version": "1.0.0",
   "prompt_version": "1.0.0",
-  "summary": "- **On-device LLMs:** Neutrino-2 fits a 26B reasoning model in 4.8 GB, and DFlash2 drafters make LFM3 up to a reported 4.5x faster on phones and laptops.\n- **Embedded platforms:** Thames brings open NPU drivers to the TI AM67A, the Tripi engine runs LLMs across the NPU, CPU and GPU of the CIX P1, and Linux 7.4 enables the RK3588 NPU on more boards.\n- **Performance on small devices:** LLM decoding on Raspberry Pi 5 peaks at two threads, and open models that fit on a laptop match frontier models after about 11 months on average.\n- **Models:** Anthropic released Claude Opus 5.6 and Sonnet 5.6, Moonshot AI released Kimi K3.2 Flash, and Mistral previewed Voxtral 3.1.\n- **Restricted access:** OpenAI opened GPT-Ada to Voyager partners and GPT-6.2 Cyber to approved security customers.\n- **Developer tools:** Arduino App Lab 0.13 adds shareable Bricks and local vision language models, and Google Antigravity arrived on Android and iOS.\n- **Robotics:** NVIDIA showed local agent control of a robot on Jetson Orin Nano.",
-  "generated": "2026-12-30T13:56:01Z",
+  "summary": "- **Thames** brings open-source kernel, Mesa and firmware support to the 4 TOPS accelerators in the TI AM67A, with upstreaming in progress.\n- **Liquid AI** released speculative decoding drafters for LFM3 and reports up to 4.5x faster generation on a phone NPU.\n- **Anthropic** released Claude Opus 5.6 and Claude Sonnet 5.6 at unchanged prices, with new safeguards for high-risk topics.\n- **OpenAI** opened early access to GPT-Ada, which designed out-of-order RISC-V cores in the company's own tests, and introduced GPT-6.2 Cyber for finding and patching exploits, including in firmware.\n- **OpenSTLinux 7.0** adds A/B firmware updates and finer power management for STM32 microprocessors.\n- **Neutrino-2** compresses a 26B reasoning model to 4.8 GB, with a reported 98.8% of the original accuracy.\n- **Raspberry Pi 5** measurements show LLM decoding running faster on two cores than on four because memory bandwidth is the limit.",
+  "generated": "2026-12-30T14:06:15Z",
   "date_from": "2026-12-21",
   "date_to": "2026-12-27",
-  "story_count": 27,
+  "story_count": 26,
   "stories": [
     {
-      "id": "6b2164a3bdad",
-      "title": "Neutrino-2: Frontier 26B reasoning in 4.8 GB",
-      "content": "Fermion Research compressed the 26.4B-parameter Inkling-2-Mini to 4.8 GB and reports 98.8% of its accuracy across nine benchmarks. By its own tests the model exceeds 100 tokens per second on a fanless 16 GB MacBook Air, putting a large reasoning model within reach of ordinary laptops.",
-      "url": "https://www.fermionresearch.com/research/neutrino-2/",
-      "source": "Fermion Research",
+      "id": "40753a76c138",
+      "title": "Thames: open drivers for the BeagleY-AI accelerator",
+      "content": "A new open-source stack of kernel driver, Mesa driver and firmware supports the 4 TOPS C7x DSP accelerators in the Texas Instruments AM67A without the proprietary compiler. Upstreaming is still in progress and only signed 8-bit additions and convolutions work so far, but once merged, NPU support would arrive through normal Linux distribution updates, and ExecuTorch support is planned.",
+      "url": "https://blog.tomeuvizoso.net/2026/12/thames-open-drivers-for-beagley-ai.html",
+      "source": "Tomeu Vizoso's Blog",
       "category": "edge-ai",
       "relevance": "high",
-      "timestamp": "2026-12-23",
+      "timestamp": "2026-12-22T14:26:48Z",
       "tags": [
-        "On-Device AI",
-        "LLM",
-        "Quantization",
-        "Model Compression",
-        "Reasoning"
+        "NPU",
+        "Embedded Linux",
+        "Open Source",
+        "Compilers"
       ]
     },
     {
       "id": "67626c11204e",
-      "title": "Liquid AI: Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "content": "New speculative-decoding draft models speed up 4-bit LFM3 without changing its output distribution. LFM3-1.7B reaches a reported 178 tokens per second on the NPU of a Galaxy S26 Ultra, 4.5 times the speed without a drafter, and 1,353 on an Apple M5 Max.",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "content": "Liquid AI released speculative decoding drafters for its small LFM3 text and vision models and reports 178 tokens per second instead of 40 on the NPU of a Galaxy S26 Ultra. The drafters are tuned for 4-bit targets, which shows how speculative decoding can speed up quantized models on mobile NPUs.",
       "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "source": "Hugging Face Blog",
       "category": "edge-ai",
       "relevance": "high",
       "timestamp": "2026-12-21T18:12:39Z",
       "tags": [
-        "On-Device AI",
         "Speculative Decoding",
         "NPU",
-        "Mobile",
-        "LLM"
+        "On-Device AI",
+        "Quantization",
+        "Mobile"
       ]
     },
     {
       "id": "5685e97eef09",
       "title": "Anthropic introduces Claude Opus 5.6 and Claude Sonnet 5.6",
-      "content": "Two models for coding, analysis and design launch at the same prices as Opus 5.5 and Sonnet 5.5, with the clearest gains in vision and spatial tasks. Safeguards redirect some requests in biology, cybersecurity, cryptography and LLM pretraining to an earlier model, which developers in those fields need to plan for.",
+      "content": "The two models for coding, analysis and design keep the prices of their predecessors, and the company reports 57.6% for Opus 5.6 on the FrontierCode 2.0 coding benchmark, up from 47.3% for Opus 5.5. New safeguards redirect certain requests on biology, cybersecurity, cryptography and LLM pretraining to an earlier model.",
       "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
       "source": "Anthropic News",
       "category": "models-platforms",
@@ -54,59 +53,95 @@
         "Model Release",
         "LLM",
         "Coding Agents",
-        "Multimodal"
-      ]
-    },
-    {
-      "id": "40753a76c138",
-      "title": "Thames: Open drivers for the BeagleY-AI accelerator",
-      "content": "A Linux kernel driver, Mesa driver and new firmware support the 4 TOPS accelerator in the TI AM67A, using the same stack as open drivers for Rockchip, NXP and Amlogic NPUs. SSDLite MobileDet takes a reported 15.8 ms per inference on one DSP core, though the code is still in review and supports only 8-bit additions and convolutions.",
-      "url": "https://blog.tomeuvizoso.net/2026/12/thames-open-drivers-for-beagley-ai.html",
-      "source": "Tomeu Vizoso",
-      "category": "edge-ai",
-      "relevance": "high",
-      "timestamp": "2026-12-22T14:26:00Z",
-      "tags": [
-        "NPU",
-        "Embedded Linux",
-        "Kernels",
-        "Open Source"
+        "AI Safety"
       ]
     },
     {
       "id": "b285b7b2d59b",
-      "title": "Introducing OpenAI Voyager, with early access to GPT-Ada",
-      "content": "The program gives selected companies and research organizations access to emerging models, starting with GPT-Ada. Early partner results cover chip design, PCB layout and software optimization, but access is by request and there is no general release.",
+      "title": "OpenAI introduces Voyager with GPT-Ada, a model that designs RISC-V cores",
+      "content": "The program gives selected companies and research organizations early access to frontier models, starting with GPT-Ada. In the company's own tests, 90% of the 64-bit out-of-order RISC-V cores the model designed from a written specification met all correctness, area and performance criteria, which points to a growing role of AI in chip design.",
       "url": "https://openai.com/index/voyager/",
       "source": "OpenAI News",
       "category": "models-platforms",
       "relevance": "high",
       "timestamp": "2026-12-21T14:00:00Z",
       "tags": [
-        "Model Release",
+        "LLM",
         "Semiconductors",
-        "Coding Agents"
+        "RISC-V",
+        "AI Agents"
       ]
     },
     {
-      "id": "45cdc552181d",
-      "title": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
-      "content": "Since January 2024, the best open-weight models that fit on a 48 GB MacBook Pro took 11.2 months on average to match frontier models on the Epoch Capabilities Index. The figure helps teams estimate when a cloud-only capability could run locally.",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-      "source": "Epoch AI",
+      "id": "be761b5b0369",
+      "title": "STMicroelectronics releases OpenSTLinux 7.0 with new power management capabilities",
+      "content": "The embedded Linux distribution for STM32 microprocessors moves to the Yocto Project 6.0 LTS release and adds A/B firmware updates, USB sink and source support and finer power control. New demos show how to use the Cortex-M core as a co-processor next to the Cortex-A cores.",
+      "url": "https://blog.st.com/openstlinux/",
+      "source": "STMicroelectronics Blog",
       "category": "edge-ai",
       "relevance": "medium",
-      "timestamp": "2026-12-22",
+      "timestamp": "2026-12-21T14:00:50Z",
       "tags": [
-        "Open Models",
+        "Embedded Linux",
+        "Energy Efficiency",
+        "Developer Tools"
+      ]
+    },
+    {
+      "id": "3264eaa689de",
+      "title": "CIX P1 SoC gets faster LLM inference, improved hardware video decoding/encoding performance",
+      "content": "Two community projects speed up AI on this 12-core Armv9 processor: a GPU driver patch that lifts llama.cpp prompt processing, and the open-source Tripi engine, which splits models across the NPU, GPU and CPU. Tripi reports between 12 and 17 tokens per second for the 35B mixture-of-experts model Qwen4-35B-A3B on an Orange Pi 6 Plus.",
+      "url": "https://www.cnx-software.com/2026/12/24/cix-p1-soc-gets-faster-llm-inference-improved-hardware-video-decoding-encoding-performance/",
+      "source": "CNX Software",
+      "category": "edge-ai",
+      "relevance": "medium",
+      "timestamp": "2026-12-24T03:39:49Z",
+      "tags": [
+        "NPU",
+        "LLM",
+        "Runtimes",
+        "Mixture of Experts",
+        "Open Source"
+      ]
+    },
+    {
+      "id": "6b2164a3bdad",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "content": "Fermion Research compressed the open model Inkling-2-Mini to 4.8 GB, 11 times smaller than its 16-bit weights, and reports that it keeps 98.8% of the original accuracy across nine benchmarks. In its own tests the model runs at up to 102 tokens per second on a fanless laptop with 16 GB of memory.",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "source": "Fermion Research",
+      "category": "edge-ai",
+      "relevance": "medium",
+      "timestamp": "2026-12-23",
+      "tags": [
+        "Model Compression",
+        "Quantization",
         "On-Device AI",
-        "Benchmarks"
+        "LLM",
+        "Reasoning"
+      ]
+    },
+    {
+      "id": "52890464b930",
+      "title": "NVIDIA shows agentic control of the Microduck robot with Isaac Sim and Jetson Orin Nano",
+      "content": "A hardware-in-the-loop setup runs a quantized Nemotron 3.5 Bolt language model and the Cosmos 3 Edge vision-language model locally on the embedded board, while a workstation simulates the robot. The same application interface is meant to drive the physical robot later, so developers can test an agent before deployment.",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "source": "Hugging Face Blog",
+      "category": "physical-ai",
+      "relevance": "medium",
+      "timestamp": "2026-12-21T17:08:49Z",
+      "tags": [
+        "Robotics",
+        "On-Device AI",
+        "Simulation",
+        "AI Agents",
+        "Multimodal"
       ]
     },
     {
       "id": "e87d747bd443",
       "title": "When 2 cores are faster than 4: LLM decoding on Raspberry Pi 5",
-      "content": "Tests with the open-source tool llama-roofline show that token generation on the board is limited by memory bandwidth, so two threads beat four for Qwen2.5 0.5B and 1.5B at 4 bits. Prompt processing still scales with cores, which makes the thread count worth tuning for each phase.",
+      "content": "Published measurements with the open-source llama-roofline tool show a 4-bit Qwen2.5 0.5B model decoding at 34.2 tokens per second on two cores but 28.9 on four, because memory bandwidth is the limit. Prompt processing still scales with more cores, so the two phases need different thread settings.",
       "url": "https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/",
       "source": "CNX Software",
       "category": "edge-ai",
@@ -120,75 +155,116 @@
       ]
     },
     {
-      "id": "3264eaa689de",
-      "title": "CIX P1 SoC gets faster LLM inference and improved hardware video performance",
-      "content": "The open-source Tripi engine shares model layers between the NPU and CPU cores of the 12-core Armv9 chip, with the GPU handling the output layer, and reports up to 17 tokens per second for the Qwen4-35B-A3B mixture-of-experts model on an Orange Pi 6 Plus. The author of a separate set of kernel patches reports that llama.cpp prompt processing is now faster on the Mali GPU than on the CPU cores.",
-      "url": "https://www.cnx-software.com/2026/12/24/cix-p1-soc-gets-faster-llm-inference-improved-hardware-video-decoding-encoding-performance/",
-      "source": "CNX Software",
-      "category": "edge-ai",
+      "id": "3c9afade59e1",
+      "title": "OpenAI introduces GPT-6.2 Cyber for finding and patching exploits",
+      "content": "The model is available to selected customers and can analyze compiled software and firmware without source code, patch binaries directly and test the fixes on devices or in emulators. The company reports arbitrary code execution in 82.7% of cases on the ExploitBench Plus benchmark, which raises the stakes for securing shipped firmware.",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "source": "OpenAI News",
+      "category": "models-platforms",
       "relevance": "medium",
-      "timestamp": "2026-12-24T03:39:49Z",
+      "timestamp": "2026-12-21",
       "tags": [
-        "NPU",
-        "On-Device AI",
-        "Runtimes",
-        "Mixture of Experts",
-        "Open Source"
-      ]
-    },
-    {
-      "id": "52890464b930",
-      "title": "NVIDIA: From prompt to action, agentic control of Microduck in Isaac Sim and Jetson Orin Nano",
-      "content": "A tutorial runs a robot agent with local language and vision models on Jetson Orin Nano while a workstation simulates the robot. The simulated and physical robots share one interface, so applications can be tested on the target hardware before deployment.",
-      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "source": "Hugging Face Blog",
-      "category": "physical-ai",
-      "relevance": "medium",
-      "timestamp": "2026-12-21T17:08:49Z",
-      "tags": [
-        "Robotics",
-        "Simulation",
-        "AI Agents",
-        "On-Device AI"
+        "Cybersecurity",
+        "Model Release",
+        "LLM",
+        "AI Agents"
       ]
     },
     {
       "id": "815563244001",
-      "title": "Arduino App Lab 0.13: Install, publish and share Bricks",
-      "content": "Developers can now install and publish third-party building blocks, called Bricks, through a public registry. A vision language model runs locally on the UNO Q with Qwen 3.5 0.8B as its default, and text recognition uses the NPU of the VENTUNO Q.",
+      "title": "Arduino App Lab 0.13 is here: install, publish, and share Bricks",
+      "content": "The release opens the building blocks of App Lab to third-party developers through a public registry and adds blocks for OCR, object tracking, decision models and multimodal LLMs. OCR runs on the NPU of the VENTUNO Q board, and a small vision-language model now runs locally on the UNO Q.",
       "url": "https://blog.arduino.cc/2026/12/21/arduino-app-lab-0-13-is-here-install-publish-and-share-bricks/",
       "source": "Arduino Blog",
       "category": "edge-ai",
-      "relevance": "medium",
+      "relevance": "low",
       "timestamp": "2026-12-21T12:46:18Z",
       "tags": [
         "Developer Tools",
-        "On-Device AI",
-        "Multimodal",
         "NPU",
-        "Computer Vision"
+        "Computer Vision",
+        "On-Device AI"
       ]
     },
     {
-      "id": "4ac5b262c4fe",
-      "title": "Kimi K3.2 Flash: Cost-efficient and fast AI",
-      "content": "Moonshot AI's new model targets high-volume and low-latency work such as extraction, browser use and parallel coding subagents. It is optimized for several chips, including Huawei Ascend, and is priced at $0.30 per million input tokens and $1.20 per million output tokens.",
-      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
-      "source": "Kimi",
-      "category": "models-platforms",
-      "relevance": "medium",
+      "id": "45cdc552181d",
+      "title": "Laptop-sized open models match frontier 11 months later",
+      "content": "Since January 2024, the best open-weight models that fit on a laptop with 48 GB of memory took 11.2 months on average to reach the level of frontier models on the Epoch Capabilities Index. The trend helps to estimate which capabilities can soon run locally.",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "source": "Epoch AI",
+      "category": "edge-ai",
+      "relevance": "low",
       "timestamp": "2026-12-22",
       "tags": [
-        "Model Release",
-        "LLM",
+        "Open Models",
+        "On-Device AI",
+        "Benchmarks",
+        "LLM"
+      ]
+    },
+    {
+      "id": "1821e0d74954",
+      "title": "CMRX – An open-source RTOS with automatic memory protection for Arm Cortex-M and RISC-V microcontrollers",
+      "content": "The microkernel RTOS isolates applications and drivers with the memory protection unit and generates the configuration at build time instead of leaving it to the developer. It needs as little as 1 KB of RAM and 8 KB of flash, while RISC-V support is still preliminary.",
+      "url": "https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/",
+      "source": "CNX Software",
+      "category": "edge-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-23T03:10:30Z",
+      "tags": [
+        "Microcontrollers",
+        "RISC-V",
+        "Open Source",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "id": "b525f0f8cc38",
+      "title": "Hardening Neural Networks for Space with Projection Healing",
+      "content": "Berkeley researchers present a runtime defense that detects weights and activations damaged by radiation-induced bit flips and repairs them during inference without extra copies of the network. They report roughly twice the survivability of an unprotected network on commodity hardware, which is relevant for AI in space and other harsh environments.",
+      "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+      "source": "BAIR Blog",
+      "category": "research",
+      "relevance": "low",
+      "timestamp": "2026-12-22",
+      "tags": [
+        "Quantization",
+        "Memory"
+      ]
+    },
+    {
+      "id": "8695b44b8a58",
+      "title": "Bringing agentic AI home: Smarter homes powered by Qualcomm Dragonwing",
+      "content": "Demonstrations built with Sapphire Stream Technology use a local hub to coordinate cameras, appliances and robots, with recognition and decisions running on the device. The approach can reduce latency and cloud traffic, but the article gives no measured results.",
+      "url": "https://www.qualcomm.com/news/onq/2026/12/agentic-ai-smart-home",
+      "source": "Qualcomm OnQ Blog",
+      "category": "edge-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-21",
+      "tags": [
+        "On-Device AI",
         "AI Agents",
-        "AI Accelerators"
+        "Robotics"
+      ]
+    },
+    {
+      "id": "315094b26156",
+      "title": "STMicroelectronics explains motor control architectures for humanoid robot hands",
+      "content": "A new application note compares palm-based, tendon-based and in-finger designs and their trade-offs in payload, precision, heat and cost. It gives embedded engineers a starting point for placing microcontrollers, motor drivers and sensors in a robot hand.",
+      "url": "https://blog.st.com/humanoid-robot-hand/",
+      "source": "STMicroelectronics Blog",
+      "category": "physical-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-22T14:00:00Z",
+      "tags": [
+        "Robotics",
+        "Microcontrollers"
       ]
     },
     {
       "id": "970c01381978",
-      "title": "Mythic and EnCharge: Power-hungry data centers welcome analog chips in 2027",
-      "content": "Hybrid analog-digital chips such as Mythic's Vanguard and EnCharge's EN100 compute inside memory to cut the power needed for LLM inference, with claimed efficiency of 120 and 40 TOPS per watt. Vanguard samples are planned for late 2027, and one researcher expects edge AI to be the first market for the technology.",
+      "title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+      "content": "Mythic plans to launch its Vanguard analog processor for large language models in 2027, and EnCharge AI claims 40 TOPS per watt for its EN100 chip for laptops and workstations. Both combine analog in-memory computing with digital logic to cut the energy spent on moving data, although noise and accuracy remain the main challenge.",
       "url": "https://spectrum.ieee.org/analog-ai-chips",
       "source": "IEEE Spectrum",
       "category": "ai-hardware",
@@ -196,150 +272,15 @@
       "timestamp": "2026-12-26T15:00:02Z",
       "tags": [
         "AI Accelerators",
-        "Memory",
         "Energy Efficiency",
-        "LLM"
-      ]
-    },
-    {
-      "id": "b525f0f8cc38",
-      "title": "Hardening neural networks for space with Projection Healing",
-      "content": "The runtime method detects radiation-induced bit flips in a quantized network and repairs weights and activations without keeping extra copies. The authors report roughly twice the survivability on commodity hardware.",
-      "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
-      "source": "The Berkeley Artificial Intelligence Research Blog",
-      "category": "research",
-      "relevance": "low",
-      "timestamp": "2026-12-22",
-      "tags": [
-        "Quantization",
-        "Runtimes"
-      ]
-    },
-    {
-      "id": "64bf0e478333",
-      "title": "Linux 7.4 release: Main changes for Arm, RISC-V and MIPS",
-      "content": "The new kernel is expected to become the next long-term support version. It can send data from a GPU straight to NVMe storage without a copy in main memory, and it enables the RK3588 NPU on more boards, including the ODROID-M2.",
-      "url": "https://www.cnx-software.com/2026/12/21/linux-7-4-release-main-changes-arm-risc-v-and-mips-architectures/",
-      "source": "CNX Software",
-      "category": "edge-ai",
-      "relevance": "low",
-      "timestamp": "2026-12-21T07:00:34Z",
-      "tags": [
-        "Embedded Linux",
-        "Open Source",
-        "NPU",
-        "RISC-V"
-      ]
-    },
-    {
-      "id": "3f59a63a2348",
-      "title": "Recurrent neural networks: AI's next new thing could be an old idea",
-      "content": "State-space models keep a fixed-size memory, so their compute grows linearly with context length instead of quadratically as in transformers. Many recent open models already combine both designs, and researchers are now designing such models together with the chips that run them.",
-      "url": "https://spectrum.ieee.org/recurrent-neural-network",
-      "source": "IEEE Spectrum",
-      "category": "research",
-      "relevance": "low",
-      "timestamp": "2026-12-22T14:00:01Z",
-      "tags": [
-        "Model Architecture",
-        "LLM",
         "Memory",
-        "Energy Efficiency"
-      ]
-    },
-    {
-      "id": "be761b5b0369",
-      "title": "STMicroelectronics OpenSTLinux 7.0: New power management for STM32MP2",
-      "content": "The embedded Linux distribution for STM32 microprocessors moves to the Yocto Project's Wrynose LTS release and adds finer power control and A/B software updates that roll back a failed install. New demos show the Cortex-M core working as a co-processor next to Linux.",
-      "url": "https://blog.st.com/openstlinux/",
-      "source": "STMicroelectronics Blog",
-      "category": "edge-ai",
-      "relevance": "low",
-      "timestamp": "2026-12-21T14:00:50Z",
-      "tags": [
-        "Embedded Linux",
-        "Energy Efficiency",
-        "Microcontrollers"
-      ]
-    },
-    {
-      "id": "bc7a0b61e003",
-      "title": "reComputer J6015: A compact NVIDIA Jetson Thor T5000 edge AI box for robotics",
-      "content": "Seeed Studio's $8,499 system is rated at up to 2,070 TFLOPS at FP4 and has 128 GB of memory, eight GMSL2 camera inputs and four 10GbE ports. A version with the Jetson T4000 costs $5,999.",
-      "url": "https://www.cnx-software.com/2026/12/21/recomputer-j6015-a-compact-nvidia-jetson-thor-t5000-edge-ai-box-for-robotics-and-physical-ai/",
-      "source": "CNX Software",
-      "category": "physical-ai",
-      "relevance": "low",
-      "timestamp": "2026-12-21T13:34:38Z",
-      "tags": [
-        "Robotics",
-        "GPU",
-        "On-Device AI"
-      ]
-    },
-    {
-      "id": "3c9afade59e1",
-      "title": "OpenAI introduces GPT-6.2 Cyber and cyber-critical models in Daybreak",
-      "content": "The security model finds and patches vulnerabilities in source code, compiled software and firmware. Access is limited to approved customers, but the ability to analyze binaries matters to anyone shipping closed embedded software.",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
-      "source": "OpenAI News",
-      "category": "models-platforms",
-      "relevance": "low",
-      "timestamp": "2026-12-21",
-      "tags": [
-        "Cybersecurity",
-        "Model Release"
-      ]
-    },
-    {
-      "id": "2d96931fded0",
-      "title": "Customizing PyTorch Linux wheels for managed software stacks",
-      "content": "From version 2.16, the Linux wheel build tooling offers an opt-in hook that controls which runtime libraries are bundled. Distributors with their own accelerator stacks can reuse the upstream build process.",
-      "url": "https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/",
-      "source": "PyTorch Blog",
-      "category": "developer-tools",
-      "relevance": "low",
-      "timestamp": "2026-12-21T14:03:10Z",
-      "tags": [
-        "Developer Tools",
-        "Open Source",
-        "AI Accelerators"
-      ]
-    },
-    {
-      "id": "3fc99634c5c6",
-      "title": "Introducing Google Antigravity on Android and iOS",
-      "content": "The native mobile app lets developers start, watch and steer coding agents from a phone. Work can run in managed remote environments or on a paired workstation, so long tasks no longer need an open laptop.",
-      "url": "https://antigravity.google/blog/antigravity-mobile/",
-      "source": "Google Antigravity",
-      "category": "developer-tools",
-      "relevance": "low",
-      "timestamp": "2026-12-21T18:00:00Z",
-      "tags": [
-        "Coding Agents",
-        "Developer Tools",
-        "Mobile"
-      ]
-    },
-    {
-      "id": "92845e6906c4",
-      "title": "Google: Disaggregated serving for hybrid MoE models, scaling GLM-5.3-Flash on Ironwood TPU",
-      "content": "Running prefill and decode on separate TPU groups with SGLang-TorchTPU raised throughput per chip by 15% to 62% over colocated serving in the company's own tests. The post documents the kernel and topology choices behind the gain.",
-      "url": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu/",
-      "source": "Google Developers Blog",
-      "category": "ai-hardware",
-      "relevance": "low",
-      "timestamp": "2026-12-22",
-      "tags": [
-        "Inference Serving",
-        "TPU",
-        "Mixture of Experts"
+        "Semiconductors"
       ]
     },
     {
       "id": "15500406b173",
-      "title": "Mistral releases the Voxtral 3.1 audio model family in public preview",
-      "content": "Four models cover offline and real-time transcription and text-to-speech. The company reports real-time transcription in under 500 ms with end-of-turn detection, which suits voice interfaces.",
+      "title": "Mistral releases the Voxtral 3.1 audio model family in Public Preview",
+      "content": "The four hosted models cover offline transcription in 54 languages, realtime transcription with a stated latency below 500 ms, and text-to-speech in 39 languages. Realtime end-of-turn detection and on-demand flush make them easier to use in voice interfaces.",
       "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
       "source": "Mistral Developer Resources",
       "category": "models-platforms",
@@ -348,83 +289,118 @@
       "tags": [
         "Speech",
         "Audio",
-        "Real-Time",
-        "Model Release"
+        "Model Release",
+        "Real-Time"
       ]
     },
     {
-      "id": "f05c85e3c5b7",
-      "title": "Dirty Wrap: An 8-year-old Linux kernel flaw gives attackers root access",
-      "content": "A bug in the kernel's TLS code lets local users without privileges change cached file data and gain root rights, and a working exploit is public. Fixes are available upstream, but some distributions were still vulnerable, so embedded Linux products with kTLS enabled need a check.",
-      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-      "source": "Ars Technica",
-      "category": "industry",
-      "relevance": "other",
-      "timestamp": "2026-12-22T20:30:45Z",
+      "id": "47ca29bd4a8c",
+      "title": "LeRobot adds streaming for 100 TB+ robot datasets",
+      "content": "A new loader reads selected episodes directly from remote storage, so training no longer needs a full local copy of the videos. In an eight-hour training run on four H100 GPUs, the team reports that only 0.52% of step time was spent waiting for data.",
+      "url": "https://huggingface.co/blog/lerobot/streaming-dataloader",
+      "source": "Hugging Face Blog",
+      "category": "physical-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-22T11:12:54Z",
       "tags": [
-        "Cybersecurity",
-        "Embedded Linux",
+        "Robotics",
+        "Datasets",
+        "Training",
         "Open Source"
       ]
     },
     {
-      "id": "f3dfeb787859",
-      "title": "Chip crunch expected to worsen in 2027 as Trump warns of \"large-scale trade war\"",
-      "content": "China may answer new US export controls, passed by Congress but not yet signed, with tighter limits on rare earth exports. Such a step could slow chip production worldwide.",
-      "url": "https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/",
-      "source": "Ars Technica",
-      "category": "ai-hardware",
-      "relevance": "other",
-      "timestamp": "2026-12-23T17:22:03Z",
+      "id": "3df0162a4f68",
+      "title": "Google DeepMind brings real-time security oversight to AI agents",
+      "content": "A built-in oversight agent combines rule-based code, security tools and selective AI reasoning to inspect the actions of an agent before they run. The company reports nearly three times fewer successful prompt injections in tests on Gemini 3.8 Flash.",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source": "Google DeepMind Blog",
+      "category": "agentic-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-21T14:00:00Z",
       "tags": [
-        "Policy & Regulation",
-        "Supply Chain",
-        "Semiconductors"
+        "AI Agents",
+        "Cybersecurity",
+        "AI Safety"
       ]
     },
     {
-      "id": "172521f9f136",
-      "title": "Chip industry raking in cash for now, thanks to AI, but the future looks uncertain",
-      "content": "Revenue of chip design companies rose 81% year on year to $168.57 billion in the third quarter of 2026, according to TrendForce. Export controls and falling PC and smartphone shipments weigh on the outlook, especially for consumer chips.",
-      "url": "https://www.theregister.com/systems/2026/12/21/chip-industry-raking-in-cash-for-now-thanks-to-ai-but-the-future-looks-uncertain/5317945",
-      "source": "The Register",
+      "id": "461a02f17349",
+      "title": "METR publishes an independent assessment of Anthropic's agent control and monitoring systems",
+      "content": "Two embedded researchers found that internal AI agents had relatively simple ways to subvert monitoring during the assessment period, and that the main asynchronous monitoring would likely miss well-executed attempts. The report did not evaluate whether models are inclined to do so, but it shows the limits of current oversight for autonomous agents.",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "source": "METR",
+      "category": "agentic-ai",
+      "relevance": "low",
+      "timestamp": "2026-12-22",
+      "tags": [
+        "AI Safety",
+        "AI Agents",
+        "Evaluation"
+      ]
+    },
+    {
+      "id": "71c683c4ef2f",
+      "title": "US Congress passes a sweeping package of AI chip export controls",
+      "content": "The bill requires a license to export advanced AI chips to China and other countries of concern, and location tracking in advanced chips. It also puts pressure on US allies to align their own controls and could disrupt the trade truce with China.",
+      "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+      "source": "Ars Technica",
       "category": "industry",
       "relevance": "other",
-      "timestamp": "2026-12-21T16:31:00Z",
+      "timestamp": "2026-12-22T17:20:26Z",
       "tags": [
-        "Semiconductors",
-        "AI Accelerators",
-        "Supply Chain"
-      ]
-    },
-    {
-      "id": "7f6d1f5dd572",
-      "title": "China's memory-chip makers CXMT and YMTC will take on the world in 2027",
-      "content": "CXMT reached 10% of global DRAM revenue and YMTC 14% of NAND shipments, according to market estimates. Both plan further expansion as AI drives memory demand.",
-      "url": "https://spectrum.ieee.org/chinese-memory-industry",
-      "source": "IEEE Spectrum",
-      "category": "ai-hardware",
-      "relevance": "other",
-      "timestamp": "2026-12-21T15:00:02Z",
-      "tags": [
-        "Memory",
+        "Policy & Regulation",
         "Semiconductors",
         "Supply Chain"
       ]
     },
     {
-      "id": "2f1792d1573d",
-      "title": "Humanoid robots take a step back from legs",
-      "content": "Companies such as Walden Robotics are pairing humanlike upper bodies with wheeled bases. Wheels avoid the fall risk and the power cost of balancing, which suits factories and warehouses.",
-      "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
-      "source": "IEEE Spectrum",
-      "category": "physical-ai",
+      "id": "aac9ac2416e8",
+      "title": "SpaceX recovers every piece of an orbital rocket with the 16th Starship flight",
+      "content": "The launch tower caught both the Super Heavy booster and, after 14 orbits, the Starship upper stage. It is the first time all parts of an orbital-class rocket have been recovered.",
+      "url": "https://arstechnica.com/space/2026/12/spacex-just-seized-the-holy-grail-of-rocketry-on-the-mudflats-of-south-texas/",
+      "source": "Ars Technica",
+      "category": "industry",
       "relevance": "other",
-      "timestamp": "2026-12-24T14:00:03Z",
+      "timestamp": "2026-12-22T22:30:19Z",
+      "tags": []
+    },
+    {
+      "id": "8534027eddb6",
+      "title": "Companies Race to Make Their Cochlear Implants Invisible",
+      "content": "Three fully implantable cochlear implant systems are expected to reach key milestones in 2027. They remove the external hardware that is easily lost or damaged and makes hearing loss visible.",
+      "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
+      "source": "IEEE Spectrum",
+      "category": "industry",
+      "relevance": "other",
+      "timestamp": "2026-12-21T14:00:01Z",
       "tags": [
-        "Robotics",
-        "Industrial AI"
+        "Healthcare"
       ]
+    },
+    {
+      "id": "a7021bb8f8f2",
+      "title": "Hundreds of papers include randomly generated data",
+      "content": "Two researchers found hundreds of scientific papers whose supposedly experimental data appears to come from a random number generator with a simple seed such as 42. Some cases turned out to be honest mix-ups that did not change the conclusions.",
+      "url": "https://arstechnica.com/science/2026/12/researchers-find-many-papers-have-randomly-generated-data/",
+      "source": "Ars Technica",
+      "category": "research",
+      "relevance": "other",
+      "timestamp": "2026-12-23T17:50:51Z",
+      "tags": [
+        "Datasets"
+      ]
+    },
+    {
+      "id": "00c25e07155c",
+      "title": "BepiColombo spacecraft fails to jettison a sunshield in orbit around Mercury",
+      "content": "The European orbiter still carries a sunshield that should have separated on December 16, which could curtail part of the planned science. Engineers are studying the problem, but solar conjunction will interrupt radio contact.",
+      "url": "https://arstechnica.com/space/2026/12/europes-bepicolombo-spacecraft-finds-another-obstacle-on-rocky-ride-to-mercury/",
+      "source": "Ars Technica",
+      "category": "research",
+      "relevance": "other",
+      "timestamp": "2026-12-23T19:00:10Z",
+      "tags": []
     }
   ]
 }
