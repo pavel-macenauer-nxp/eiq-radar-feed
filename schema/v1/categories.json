@@ -1,0 +1,10 @@
+[
+  { "key": "edge-ai", "name": "Edge AI & Embedded" },
+  { "key": "models-platforms", "name": "Models & AI Platforms" },
+  { "key": "developer-tools", "name": "Developer Tools" },
+  { "key": "agentic-ai", "name": "Agentic AI" },
+  { "key": "ai-hardware", "name": "AI Hardware & Infrastructure" },
+  { "key": "physical-ai", "name": "Physical AI & Robotics" },
+  { "key": "research", "name": "Research & Breakthroughs" },
+  { "key": "industry", "name": "AI Industry & Applications" }
+]
