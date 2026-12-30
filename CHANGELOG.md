@@ -4,6 +4,10 @@ The prompt and the schema are versioned separately, both with [semantic versioni
 
 ## Prompt
 
+### 1.2.0 (2026-12-30)
+
+- A run can use additional sources supplied from outside the prompt, such as websites, files or saved newsletters. Private ones are never linked or quoted, and the log names them only in general terms.
+
 ### 1.1.0 (2026-12-30)
 
 - When dates disagree, the date on the article's own page counts. For a reprint, the date of the original counts.
