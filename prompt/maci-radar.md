@@ -1,11 +1,11 @@
 ---
-name: eIQ Radar Feed
+name: Maci Radar Feed
 description: Weekly AI and software news
-version: 1.2.0
+version: 1.3.0
 output_schema: ../schema/v1/news-feed.schema.json
 ---
 
-# eIQ Radar Feed
+# Maci Radar Feed
 
 Weekly AI and software news
 
@@ -20,7 +20,7 @@ The news feed covers one week, Monday to Sunday, in UTC. [DATE FROM] is the Mond
 - If the week is not over yet, the issue is partial: it covers [DATE FROM] until the current time, and [DATE TO] is today.
 - If the week has not started yet, stop and say so without writing any files.
 
-Compile a list of the most important news from selected sources published starting on [DATE FROM] and ending on [DATE TO]. Write the result to a .json file. The name of the file is "eiq-radar-[DATE FROM]-[WEEK END].json" with both dates as YYMMDD, always two digits each for year, month and day, e.g. "eiq-radar-261221-261227.json". 1 Feb, 2027 is written as 270201. The name always has the Sunday, also for a partial issue, so a new run for the same week replaces that week's file. Write a log of the run next to it, see [Log](#log).
+Compile a list of the most important news from selected sources published starting on [DATE FROM] and ending on [DATE TO]. Write the result to a .json file. The name of the file is "maci-radar-[DATE FROM]-[WEEK END].json" with both dates as YYMMDD, always two digits each for year, month and day, e.g. "maci-radar-261221-261227.json". 1 Feb, 2027 is written as 270201. The name always has the Sunday, also for a partial issue, so a new run for the same week replaces that week's file. Write a log of the run next to it, see [Log](#log).
 
 ## Sources
 
@@ -182,7 +182,7 @@ Use exactly the JSON structure defined in `schema/v1/news-feed.schema.json`. `sc
 
 ## Log
 
-Write a second file for people who check the run. It has the same name as the .json file but ends in `.log.md`, e.g. "eiq-radar-261221-261227.log.md", and a new run replaces it too. Applications do not read it. Write it in Markdown with these sections, and write "None" in a section that has nothing to report:
+Write a second file for people who check the run. It has the same name as the .json file but ends in `.log.md`, e.g. "maci-radar-261221-261227.log.md", and a new run replaces it too. Applications do not read it. Write it in Markdown with these sections, and write "None" in a section that has nothing to report:
 
 - **Run:** when the run finished (UTC), the covered dates, whether the issue is partial and until what time, the prompt and schema versions, and the number of stories per relevance level.
 - **Unreachable sources:** each source that could not be read, including additional sources, with its URL (not for private sources), what happened (e.g. HTTP 403) and what was used instead.
