@@ -4,9 +4,10 @@ The prompt and the schema are versioned separately, both with [semantic versioni
 
 ## Prompt
 
-### 1.2.1 (2027-01-02)
+### 1.3.0 (2027-01-02)
 
-- The feed is now called Maci Radar Feed. File names still start with `eiq-radar`, so nothing changes for applications.
+- The feed is now called Maci Radar Feed, and the prompt moved to `prompt/maci-radar.md`.
+- File names now start with `maci-radar` instead of `eiq-radar`. Earlier issues were renamed too, so applications that load feeds by name need the new prefix.
 
 ### 1.2.0 (2026-12-30)
 

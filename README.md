@@ -6,7 +6,7 @@ This repository holds the prompt that generates the feed and the JSON format of 
 
 | Path | Contents |
 | --- | --- |
-| `prompt/eiq-radar.md` | The prompt. Its version is in the front matter. |
+| `prompt/maci-radar.md` | The prompt. Its version is in the front matter. |
 | `schema/v1/news-feed.schema.json` | The JSON structure of a feed, as JSON Schema. |
 | `schema/v1/categories.json` | The category keys and the names to display for them. |
 | `schema/v1/relevance.json` | The relevance keys and the names to display for them. |
