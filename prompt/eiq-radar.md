@@ -1,11 +1,11 @@
 ---
-name: eIQ Radar Feed
+name: Maci Radar Feed
 description: Weekly AI and software news
-version: 1.2.0
+version: 1.2.1
 output_schema: ../schema/v1/news-feed.schema.json
 ---
 
-# eIQ Radar Feed
+# Maci Radar Feed
 
 Weekly AI and software news
 

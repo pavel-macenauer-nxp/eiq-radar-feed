@@ -1,4 +1,4 @@
-# eIQ Radar Feed
+# Maci Radar Feed
 
 Weekly AI and software news
 

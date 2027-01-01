@@ -4,6 +4,10 @@ The prompt and the schema are versioned separately, both with [semantic versioni
 
 ## Prompt
 
+### 1.2.1 (2027-01-02)
+
+- The feed is now called Maci Radar Feed. File names still start with `eiq-radar`, so nothing changes for applications.
+
 ### 1.2.0 (2026-12-30)
 
 - A run can use additional sources supplied from outside the prompt, such as websites, files or saved newsletters. Private ones are never linked or quoted, and the log names them only in general terms.
@@ -24,6 +28,10 @@ Initial release.
 - Each run writes `eiq-radar-[start date]-[end date].json` and a log with the same name ending in `.log.md`.
 
 ## Schema
+
+### 1.0.1 (2027-01-02)
+
+- The title is now Maci Radar Feed. The structure, the `$id` and the URL are unchanged.
 
 ### 1.0.0 (2026-12-30)
 
