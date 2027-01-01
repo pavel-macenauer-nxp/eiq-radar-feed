@@ -18,7 +18,7 @@ This repository holds the prompt that generates the feed and the JSON format of 
 
 Applications can read the schema from this repository or by URL:
 
-    https://raw.githubusercontent.com/pavel-macenauer-nxp/eiq-radar-feed/main/schema/v1/news-feed.schema.json
+    https://raw.githubusercontent.com/pavel-macenauer-nxp/maci-radar-feed/main/schema/v1/news-feed.schema.json
 
 The `v1` path only receives compatible changes. These can add fields, so applications should ignore fields they do not know. The `stories` list and the `tags` of a story can be empty. An issue made before its week was over is partial: `generated` then falls on or before the `date_to` day, in UTC. The next run for that week replaces the file, so applications should reload it. To pin an exact version, replace `main` with a commit hash.
 

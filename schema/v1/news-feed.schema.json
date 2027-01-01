@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/pavel-macenauer-nxp/eiq-radar-feed/main/schema/v1/news-feed.schema.json",
+  "$id": "https://raw.githubusercontent.com/pavel-macenauer-nxp/maci-radar-feed/main/schema/v1/news-feed.schema.json",
   "version": "1.0.1",
   "title": "Maci Radar Feed",
   "description": "Unknown fields are allowed, so that later 1.x versions can add fields. Applications should ignore fields they do not know.",

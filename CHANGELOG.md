@@ -7,7 +7,7 @@ The prompt and the schema are versioned separately, both with [semantic versioni
 ### 1.3.0 (2027-01-02)
 
 - The feed is now called Maci Radar Feed, and the prompt moved to `prompt/maci-radar.md`.
-- File names now start with `maci-radar` instead of `eiq-radar`. Earlier issues were renamed too, so applications that load feeds by name need the new prefix.
+- File names now start with `maci-radar`. Earlier issues were renamed too, so applications that load feeds by name need the new prefix.
 
 ### 1.2.0 (2026-12-30)
 
@@ -26,13 +26,13 @@ Initial release.
 - Edge AI is the main focus and general AI the second, for engineers at a semiconductor company focused on edge AI.
 - Sources are grouped and linked, with rules for original sources, newsletters and stories found elsewhere.
 - Four relevance levels, eight categories and a fixed list of tags.
-- Each run writes `eiq-radar-[start date]-[end date].json` and a log with the same name ending in `.log.md`.
+- Each run writes `maci-radar-[start date]-[end date].json` and a log with the same name ending in `.log.md`.
 
 ## Schema
 
 ### 1.0.1 (2027-01-02)
 
-- The title is now Maci Radar Feed. The structure, the `$id` and the URL are unchanged.
+- The title is now Maci Radar Feed. The `$id` and the URL follow the repository's new name. The structure is unchanged.
 
 ### 1.0.0 (2026-12-30)
 
